@@ -1,0 +1,61 @@
+import { El } from "../../utils/utils";
+
+export function Form() {
+  return El({
+    element: "div",
+    className:
+      "flex flex-col gap-6 p-8 border border-[#282A36] shadow-md w-3xl h-auto mx-auto mt-20 rounded-md",
+    children: [
+      El({
+        element: "input",
+        className: "border border-[#282A36] rounded-md shadow-md p-3",
+        placeholder: "Enter Your Username",
+        type: "text",
+        id: "username",
+      }),
+      El({
+        element: "input",
+        className: "border border-[#282A36] rounded-md shadow-md p-3",
+        placeholder: "Enter Your Password",
+        type: "password",
+        id: "password",
+      }),
+      El({
+        element: "div",
+        className: "flex flex-row-reverse gap-2 justify-end p-2",
+        children: [
+          El({
+            element: "input",
+            className: "",
+            type: "checkbox",
+          }),
+          El({
+            element: "span",
+            innerText: "Remember me",
+          }),
+        ],
+      }),
+
+      El({
+        element: "button",
+        className:
+          "bg-blue-500 w-full py-5 rounded-md text-amber-50 shadow-md hover:bg-blue-800",
+        innerText: "submit",
+        type: "submit",
+        eventListener: [
+          {
+            event: "click",
+            callback: submit,
+          },
+        ],
+      }),
+      El({
+        element: "button",
+        className:
+          "bg-blue-500 w-full py-5 rounded-md text-amber-50 shadow-md hover:bg-blue-800",
+        innerText: "Log Out",
+        type: "button",
+      }),
+    ],
+  });
+}
