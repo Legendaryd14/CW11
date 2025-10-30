@@ -28,6 +28,7 @@ export function Form() {
             element: "input",
             className: "",
             type: "checkbox",
+            id: "checkbox",
           }),
           El({
             element: "span",
@@ -58,4 +59,22 @@ export function Form() {
       }),
     ],
   });
+}
+
+function setCookie(name, time, value) {
+  const expire = new Date(Date.now() + time * 60 * 1000).toUTCString();
+  console.log(expire);
+  document.cookie = `${name}=${value};expires=${expire};path=/ `;
+}
+
+function submit() {
+  const checkbox = document.getElementById("checkbox");
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  if (checkbox.checked) {
+    localStorage.setItem("username", username);
+  } else {
+    sessionStorage.setItem("username", username);
+  }
+  setCookie("isLoggedin", 1, "true");
 }
