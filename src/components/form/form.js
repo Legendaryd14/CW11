@@ -78,3 +78,4 @@ function submit() {
   }
   setCookie("isLoggedin", 1, "true");
 }
+
