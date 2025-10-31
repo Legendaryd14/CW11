@@ -55,7 +55,7 @@ export function Form() {
         className:
           "bg-blue-500 w-full py-5 rounded-md text-amber-50 shadow-md hover:bg-blue-800",
         innerText: "Log Out",
-        id:"logOut",
+        id: "logOut",
         type: "button",
       }),
     ],
@@ -64,12 +64,10 @@ export function Form() {
 
 function setCookie(name, time, value) {
   const expire = new Date(Date.now() + time * 60 * 1000).toUTCString();
-  console.log(expire);
-  document.cookie = `${name}=${value};expires=${expire};path=/ `;
+  document.cookie = `${name}=${value}; expires=${expire}; path=/`;
 }
 
 function submit() {
- 
   const checkbox = document.getElementById("checkbox");
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
@@ -87,19 +85,29 @@ function submit() {
   )
     ? sessionStorage.getItem("username")
     : "nothing";
-  remove()
+  remove();
 }
 
-export function remove(){
- const btnLOgOut= document.getElementById("logOut")
-  if(!localStorage.getItem('username') && !sessionStorage.getItem("logOut")){
-    btnLOgOut.style.display="none"
-  }else{
-    btnLOgOut.style="block"
 
+
+
+
+export function remove() {
+  const btnLOgOut = document.getElementById("logOut");
+
+  const hasUser =
+    localStorage.getItem("username") || sessionStorage.getItem("username");
+  if (!hasUser) {
+    btnLOgOut.style.display = "none";
+  } else {
+    btnLOgOut.style.display = "block";
   }
-  btnLOgOut.addEventListener('click',()=>{
-    localStorage.clear()
-    sessionStorage.clear()
-  })
+
+  btnLOgOut.addEventListener("click", () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    document.cookie =
+      "isLoggedin=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    location.reload();
+  });
 }
