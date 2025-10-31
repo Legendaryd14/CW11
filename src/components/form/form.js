@@ -67,10 +67,31 @@ function setCookie(name, time, value) {
   document.cookie = `${name}=${value}; expires=${expire}; path=/`;
 }
 
-function submit() {
+async function submit() {
   const checkbox = document.getElementById("checkbox");
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
+    try {
+    const response = await fetch(
+      "https://6904992a6b8dabde49645d9a.mockapi.io/login/user/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username,
+          password,
+        }),
+      }
+    );
+    console.log(response);
+    if (!response.ok) throw new Error();
+    await response.json();
+  } catch (e) {
+    console.log(e);
+    return;
+  }
   if (checkbox.checked) {
     localStorage.setItem("username", username);
   } else {
@@ -87,6 +108,25 @@ function submit() {
     : "nothing";
   remove();
 }
+
+async function getUser(){
+  try {
+    const response = await fetch(
+      "https://6904992a6b8dabde49645d9a.mockapi.io/login/user"
+    );
+    if (!response.ok) throw new Error();
+    const data = await response.json()
+    console.log(data);
+    return data
+  } catch (error) {
+    console.log(error);
+    return []
+  }
+}
+getUser();
+
+
+
 
 
 
