@@ -55,6 +55,7 @@ export function Form() {
         className:
           "bg-blue-500 w-full py-5 rounded-md text-amber-50 shadow-md hover:bg-blue-800",
         innerText: "Log Out",
+        id:"logOut",
         type: "button",
       }),
     ],
@@ -68,6 +69,7 @@ function setCookie(name, time, value) {
 }
 
 function submit() {
+ 
   const checkbox = document.getElementById("checkbox");
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
@@ -77,5 +79,27 @@ function submit() {
     sessionStorage.setItem("username", username);
   }
   setCookie("isLoggedin", 1, "true");
+  document.getElementById("local").innerText = localStorage.getItem("username")
+    ? localStorage.getItem("username")
+    : "nothing";
+  document.getElementById("sessin").innerText = sessionStorage.getItem(
+    "username"
+  )
+    ? sessionStorage.getItem("username")
+    : "nothing";
+  remove()
 }
 
+export function remove(){
+ const btnLOgOut= document.getElementById("logOut")
+  if(!localStorage.getItem('username') && !sessionStorage.getItem("logOut")){
+    btnLOgOut.style.display="none"
+  }else{
+    btnLOgOut.style="block"
+
+  }
+  btnLOgOut.addEventListener('click',()=>{
+    localStorage.clear()
+    sessionStorage.clear()
+  })
+}
